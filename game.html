@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Number — Play</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="game.css">
+</head>
+
+<body>
+    <div class="page">
+
+        <!-- ══ GAME HEADER ══ -->
+        <header class="game-header">
+            <a href="index.html" class="back-link">← Back</a>
+            <div class="game-logo">RANDOM NUMBER</div>
+            <button class="btn-leaderboard" id="btnLeaderboard">🏆 Scores</button>
+        </header>
+
+        <!-- ══ SCREEN: DIFFICULTY SELECT ══ -->
+        <div class="screen screen--active" id="screenDifficulty">
+            <div class="screen-badge">SELECT MODE</div>
+            <h2 class="screen-title">Pick Your Poison</h2>
+            <p class="screen-sub">Each mode changes the range, attempts, timer, and score multiplier.</p>
+
+            <div class="difficulty-grid">
+                <button class="diff-card" data-mode="easy">
+                    <span class="diff-pill pill-easy">EASY</span>
+                    <div class="diff-range">1 – 50</div>
+                    <div class="diff-meta">
+                        <span>🎯 10 attempts</span>
+                        <span>⏱️ 60s</span>
+                        <span>×1 multiplier</span>
+                    </div>
+                </button>
+                <button class="diff-card" data-mode="medium">
+                    <span class="diff-pill pill-med">MEDIUM</span>
+                    <div class="diff-range">1 – 100</div>
+                    <div class="diff-meta">
+                        <span>🎯 7 attempts</span>
+                        <span>⏱️ 45s</span>
+                        <span>×2 multiplier</span>
+                    </div>
+                </button>
+                <button class="diff-card" data-mode="hard">
+                    <span class="diff-pill pill-hard">HARD</span>
+                    <div class="diff-range">1 – 500</div>
+                    <div class="diff-meta">
+                        <span>🎯 5 attempts</span>
+                        <span>⏱️ 30s</span>
+                        <span>×5 multiplier</span>
+                    </div>
+                </button>
+                <button class="diff-card" data-mode="insane">
+                    <span class="diff-pill pill-insane">INSANE</span>
+                    <div class="diff-range">1 – 1000</div>
+                    <div class="diff-meta">
+                        <span>🎯 3 attempts</span>
+                        <span>⏱️ 15s</span>
+                        <span>×10 multiplier</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- ══ SCREEN: GAMEPLAY ══ -->
+        <div class="screen" id="screenGame">
+            <!-- Stats bar -->
+            <div class="stats-bar">
+                <div class="stat">
+                    <span class="stat-label">MODE</span>
+                    <span class="stat-value" id="statMode">EASY</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">RANGE</span>
+                    <span class="stat-value" id="statRange">1–50</span>
+                </div>
+                <div class="stat stat--accent">
+                    <span class="stat-label">ATTEMPTS</span>
+                    <span class="stat-value" id="statAttempts">10</span>
+                </div>
+                <div class="stat stat--timer">
+                    <span class="stat-label">TIMER</span>
+                    <span class="stat-value" id="statTimer">60</span>
+                </div>
+            </div>
+
+            <!-- Timer bar -->
+            <div class="timer-bar-wrap">
+                <div class="timer-bar" id="timerBar"></div>
+            </div>
+
+            <!-- Animated number ring -->
+            <div class="game-ring">
+                <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="100" cy="100" r="90" stroke="url(#grad2)" stroke-width="1.5" stroke-dasharray="6 14"
+                        stroke-linecap="round" />
+                    <circle cx="100" cy="100" r="75" stroke="rgba(255,60,172,.2)" stroke-width="1"
+                        stroke-dasharray="3 20" />
+                    <defs>
+                        <linearGradient id="grad2" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#00ffe0" />
+                            <stop offset="1" stop-color="#ff3cac" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="game-ring-text" id="ringText">?</span>
+            </div>
+
+            <!-- Feedback -->
+            <div class="feedback" id="feedback">
+                <span class="feedback-text">Guess a number to begin...</span>
+            </div>
+
+            <!-- Input area -->
+            <form class="guess-form" id="guessForm">
+                <input type="number" class="guess-input" id="guessInput" placeholder="Enter your guess..." autocomplete="off" autofocus>
+                <button type="submit" class="guess-btn" id="guessBtn">GUESS</button>
+            </form>
+
+            <!-- Guess history -->
+            <div class="guess-history" id="guessHistory"></div>
+        </div>
+
+        <!-- ══ SCREEN: RESULT ══ -->
+        <div class="screen" id="screenResult">
+            <div class="result-icon" id="resultIcon">🎉</div>
+            <h2 class="result-title" id="resultTitle">You Win!</h2>
+            <p class="result-sub" id="resultSub">The number was <strong id="resultNumber">42</strong></p>
+
+            <div class="result-stats">
+                <div class="result-stat">
+                    <span class="result-stat-val" id="resultGuesses">0</span>
+                    <span class="result-stat-label">Guesses</span>
+                </div>
+                <div class="result-stat">
+                    <span class="result-stat-val" id="resultTime">0s</span>
+                    <span class="result-stat-label">Time</span>
+                </div>
+                <div class="result-stat">
+                    <span class="result-stat-val result-stat-val--accent" id="resultScore">0</span>
+                    <span class="result-stat-label">Score</span>
+                </div>
+            </div>
+
+            <div class="result-actions">
+                <button class="btn-primary" id="btnPlayAgain">Play Again</button>
+                <button class="btn-secondary" id="btnChangeDiff">Change Difficulty</button>
+            </div>
+        </div>
+
+        <!-- ══ MODAL: LEADERBOARD ══ -->
+        <div class="modal-overlay" id="modalOverlay">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3 class="modal-title">🏆 Leaderboard</h3>
+                    <button class="modal-close" id="btnCloseModal">✕</button>
+                </div>
+                <div class="modal-tabs">
+                    <button class="modal-tab modal-tab--active" data-tab="easy">Easy</button>
+                    <button class="modal-tab" data-tab="medium">Medium</button>
+                    <button class="modal-tab" data-tab="hard">Hard</button>
+                    <button class="modal-tab" data-tab="insane">Insane</button>
+                </div>
+                <div class="modal-body" id="leaderboardBody">
+                    <p class="leaderboard-empty">No scores yet. Play a round!</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>

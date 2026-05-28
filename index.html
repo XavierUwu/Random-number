@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Number — GitHub README Preview</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="page">
+
+        <!-- ══ HERO ══ -->
+        <div class="hero">
+            <div class="hero-badge">v2.4.0 &nbsp;·&nbsp; Open Source</div>
+
+            <div class="number-display">
+                <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="100" cy="100" r="90" stroke="url(#grad1)" stroke-width="1" stroke-dasharray="6 14"
+                        stroke-linecap="round" />
+                    <circle cx="100" cy="100" r="75" stroke="rgba(255,60,172,.25)" stroke-width="1"
+                        stroke-dasharray="3 20" />
+                    <defs>
+                        <linearGradient id="grad1" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#00ffe0" />
+                            <stop offset="1" stop-color="#ff3cac" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="number-inner" id="num">42</span>
+            </div>
+
+            <h1 class="hero-title">
+                RANDOM
+                <span>NUMBER</span>
+            </h1>
+
+            <p class="hero-sub">
+                A deceptively simple game of probability, intuition, and nerve.
+                Guess the hidden number. Beat the clock. Outsmart entropy.
+            </p>
+
+            <div class="play-btn-wrap" style="margin-bottom: 32px;">
+                <a href="game.html" class="play-btn">▶ PLAY NOW</a>
+            </div>
+
+            <div class="badges">
+                <span class="badge badge-teal">🎮 Game</span>
+                <span class="badge badge-pink">⚡ Vanilla JS</span>
+                <span class="badge badge-gold">🏆 Leaderboard</span>
+                <span class="badge badge-gray">MIT License</span>
+                <span class="badge badge-teal">Zero Dependencies</span>
+            </div>
+        </div>
+
+        <!-- ══ ABOUT ══ -->
+        <div class="section">
+            <div class="section-label">01 — Overview</div>
+            <div class="section-title">What is Random Number?</div>
+            <p style="color:var(--muted);line-height:1.8;font-size:15px;">
+                <strong style="color:#fff;">Random Number</strong> is a minimalist number-guessing game that turns
+                pure chance into a battle of wits. The machine generates a secret integer.
+                Your job? Zero in on it using binary logic, gut instinct, or sheer luck —
+                before your attempts run dry. Simple concept. Ruthless execution.
+            </p>
+
+            <div class="cards" style="margin-top:28px;">
+                <div class="card" style="--card-accent: var(--accent);">
+                    <span class="card-icon">🎲</span>
+                    <div class="card-title">True Randomness</div>
+                    <div class="card-desc">Cryptographically seeded RNG ensures no pattern, no predictability, no mercy.
+                    </div>
+                </div>
+                <div class="card" style="--card-accent: var(--accent2);">
+                    <span class="card-icon">⏱️</span>
+                    <div class="card-title">Time Pressure</div>
+                    <div class="card-desc">Each difficulty mode adds a countdown timer that turns every guess into a
+                        gamble.</div>
+                </div>
+                <div class="card" style="--card-accent: var(--accent3);">
+                    <span class="card-icon">📈</span>
+                    <div class="card-title">Score System</div>
+                    <div class="card-desc">Points awarded for speed and efficiency. Fewer guesses = exponential score
+                        multiplier.</div>
+                </div>
+                <div class="card" style="--card-accent: #c084fc;">
+                    <span class="card-icon">🏅</span>
+                    <div class="card-title">Leaderboard</div>
+                    <div class="card-desc">Local high-score tracking with streak counters. Can you stay perfect?</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══ HOW TO PLAY ══ -->
+        <div class="section">
+            <div class="section-label">02 — Gameplay</div>
+            <div class="section-title">How to Play</div>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-num">01</div>
+                    <div class="step-content">
+                        <div class="step-title">Choose Your Difficulty</div>
+                        <div class="step-desc">Select from Easy, Medium, Hard, or Insane. Each mode changes the number
+                            range, attempt limit, and time allowed.</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">02</div>
+                    <div class="step-content">
+                        <div class="step-title">A Number is Generated</div>
+                        <div class="step-desc">The system secretly picks a random integer within the range. The clock
+                            starts ticking the moment you see the screen.</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">03</div>
+                    <div class="step-content">
+                        <div class="step-title">Enter Your Guess</div>
+                        <div class="step-desc">Type your guess and submit. The game tells you if the target is <em
+                                style="color:var(--accent);">Higher ↑</em> or <em style="color:var(--accent2);">Lower
+                                ↓</em>.</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">04</div>
+                    <div class="step-content">
+                        <div class="step-title">Score & Repeat</div>
+                        <div class="step-desc">Crack the number to earn points. Fail and the number is revealed — ready
+                            for the next round.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══ DIFFICULTY ══ -->
+        <div class="section">
+            <div class="section-label">03 — Difficulty Modes</div>
+            <div class="section-title">Pick Your Poison</div>
+
+            <table class="diff-table">
+                <thead>
+                    <tr>
+                        <th>Mode</th>
+                        <th>Range</th>
+                        <th>Attempts</th>
+                        <th>Timer</th>
+                        <th>Multiplier</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="pill pill-easy">EASY</span></td>
+                        <td style="color:var(--text);">1 – 50</td>
+                        <td style="color:var(--text);">10</td>
+                        <td style="color:var(--text);">60s</td>
+                        <td style="color:var(--accent);">×1</td>
+                    </tr>
+                    <tr>
+                        <td><span class="pill pill-med">MEDIUM</span></td>
+                        <td style="color:var(--text);">1 – 100</td>
+                        <td style="color:var(--text);">7</td>
+                        <td style="color:var(--text);">45s</td>
+                        <td style="color:var(--accent3);">×2</td>
+                    </tr>
+                    <tr>
+                        <td><span class="pill pill-hard">HARD</span></td>
+                        <td style="color:var(--text);">1 – 500</td>
+                        <td style="color:var(--text);">5</td>
+                        <td style="color:var(--text);">30s</td>
+                        <td style="color:var(--accent2);">×5</td>
+                    </tr>
+                    <tr>
+                        <td><span class="pill pill-insane">INSANE</span></td>
+                        <td style="color:var(--text);">1 – 1000</td>
+                        <td style="color:var(--text);">3</td>
+                        <td style="color:var(--text);">15s</td>
+                        <td style="color:#c084fc;">×10</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ══ INSTALL ══ -->
+        <div class="section">
+            <div class="section-label">04 — Quick Start</div>
+            <div class="section-title">Get Running in 30 Seconds</div>
+
+            <div class="code-block">
+                <span class="code-line"><span class="cmt"># clone the repo</span></span>
+                <span class="code-line"><span class="cmd">git clone</span> <span
+                        class="str">https://github.com/yourname/random-number.git</span></span>
+                <span class="code-line"></span>
+                <span class="code-line"><span class="cmt"># move into directory</span></span>
+                <span class="code-line"><span class="cmd">cd</span> <span class="arg">random-number</span></span>
+                <span class="code-line"></span>
+                <span class="code-line"><span class="cmt"># open the game (no build step needed)</span></span>
+                <span class="code-line"><span class="cmd">open</span> <span class="arg">index.html</span> <span
+                        class="cmt"># macOS</span></span>
+                <span class="code-line"><span class="cmd">start</span> <span class="arg">index.html</span> <span
+                        class="cmt"># Windows</span></span>
+            </div>
+        </div>
+
+        <!-- ══ FOOTER ══ -->
+        <div class="footer">
+            <div class="footer-logo">RANDOM NUMBER</div>
+            <div class="footer-txt">
+                Built with ❤️ &amp; entropy &nbsp;·&nbsp; <a href="#">MIT License</a><br>
+                Star ⭐ the repo if it made you sweat
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
